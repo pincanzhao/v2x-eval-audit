@@ -1,0 +1,14 @@
+DAIR-V2X-C by-scene (batch_id) resplit -- LEVER-1 (49 train / 25 heldout)
+TOTAL: 6617 coop frames / 74 scenes
+
+TRAIN (46 scenes, 4873 frames): [3, 4, 6, 10, 14, 15, 33, 34, 36, 40, 41, 42, 45, 51, 52, 53, 54, 55, 60, 62, 63, 64, 65, 66, 71, 75, 80, 81, 86, 91, 92, 93, 95, 96, 100, 101, 102, 104, 105, 106, 111, 112, 114, 115, 116, 122]
+INTERNAL_VAL (3 scenes, 357 frames): [35, 90, 120]
+  (train+val together = 49 scenes, 5230 frames)
+
+HELDOUT (25 scenes, 1387 frames): [0, 1, 5, 11, 12, 13, 16, 43, 44, 46, 56, 61, 70, 72, 73, 74, 76, 82, 83, 84, 85, 94, 103, 110, 113]
+  CAL  (13 scenes, 695 frames): [0, 5, 12, 16, 44, 56, 70, 73, 76, 83, 85, 103, 113]
+  TEST (12 scenes, 692 frames): [1, 11, 13, 43, 46, 61, 72, 74, 82, 84, 94, 110]
+  heldout per-scene coop-frame counts: [25, 26, 33, 34, 36, 40, 40, 45, 48, 49, 50, 51, 53, 63, 63, 64, 65, 67, 68, 71, 73, 75, 76, 81, 91]
+
+GUARANTEE: heldout scenes never appear in train/val (checkpoint selection).
+Leak checks PASSED (train heldout=0, cal test=0, all heldout>=20 frames).

@@ -1,0 +1,30 @@
+# Python 3.12.4. Versions below are the ones used for every experiment in the paper.
+# Install PyTorch first, built for your CUDA version (we used torch 2.11.0 with CUDA 12.9):
+#   https://pytorch.org/get-started/locally/
+torch==2.11.0
+numpy==2.4.2
+# spconv 2.3.8: on PyPI install the wheel that matches your CUDA, e.g. `pip install spconv-cu126`
+spconv==2.3.8
+cumm==0.7.11
+scipy==1.17.0
+shapely==2.1.2
+open3d==0.19.0
+pyyaml==6.0.3
+easydict==1.13
+einops==0.8.2
+timm==1.0.24
+icecream==2.2.0
+tensorboardX==2.6.4
+tqdm==4.67.3
+numba==0.65.0
+scikit-image==0.26.0
+scikit-learn==1.8.0
+matplotlib==3.10.8
+h5py==3.15.0
+pyquaternion==0.9.9
+efficientnet_pytorch==0.7.1
+termcolor==3.3.0
+cython==3.2.4
+# OpenCV is only imported (never called) by the code paths used here. Either install
+#   opencv-python-headless
+# or put environment/cv2_stub on PYTHONPATH (this is what we did; see README).

@@ -1,0 +1,52 @@
+diff --git a/opencood/data_utils/pre_processor/bev_preprocessor.py b/opencood/data_utils/pre_processor/bev_preprocessor.py
+index 79ba0da..627141a 100644
+--- a/opencood/data_utils/pre_processor/bev_preprocessor.py
++++ b/opencood/data_utils/pre_processor/bev_preprocessor.py
+@@ -34,7 +34,7 @@ class BevPreprocessor(BasePreprocessor):
+         """
+         bev = np.zeros(self.geometry_param['input_shape'], dtype=np.float32)
+         intensity_map_count = np.zeros((bev.shape[0], bev.shape[1]),
+-                                       dtype=np.int)
++                                       dtype=int)
+         bev_origin = np.array(
+             [self.geometry_param["L1"], self.geometry_param["W1"],
+              self.geometry_param["H1"]]).reshape(1, -1)
+diff --git a/opencood/models/sub_modules/att_bev_backbone.py b/opencood/models/sub_modules/att_bev_backbone.py
+index 4b9d7fd..58278fb 100644
+--- a/opencood/models/sub_modules/att_bev_backbone.py
++++ b/opencood/models/sub_modules/att_bev_backbone.py
+@@ -88,7 +88,7 @@ class AttBEVBackbone(nn.Module):
+                         nn.ReLU()
+                     ))
+                 else:
+-                    stride = np.round(1 / stride).astype(np.int)
++                    stride = np.round(1 / stride).astype(int)
+                     self.deblocks.append(nn.Sequential(
+                         nn.Conv2d(
+                             num_filters[idx], num_upsample_filters[idx],
+diff --git a/opencood/models/sub_modules/base_bev_backbone.py b/opencood/models/sub_modules/base_bev_backbone.py
+index 2db16e3..9c92e6c 100644
+--- a/opencood/models/sub_modules/base_bev_backbone.py
++++ b/opencood/models/sub_modules/base_bev_backbone.py
+@@ -69,7 +69,7 @@ class BaseBEVBackbone(nn.Module):
+                         nn.ReLU()
+                     ))
+                 else:
+-                    stride = np.round(1 / stride).astype(np.int)
++                    stride = np.round(1 / stride).astype(int)
+                     self.deblocks.append(nn.Sequential(
+                         nn.Conv2d(
+                             num_filters[idx], num_upsample_filters[idx],
+diff --git a/opencood/utils/pcd_utils.py b/opencood/utils/pcd_utils.py
+index c0d4c0c..49fb515 100644
+--- a/opencood/utils/pcd_utils.py
++++ b/opencood/utils/pcd_utils.py
+@@ -200,7 +200,7 @@ def downsample_lidar_minimum(pcd_np_list):
+     pcd_np_list : list
+         Downsampled point clouds.
+     """
+-    minimum = np.Inf
++    minimum = np.inf
+ 
+     for i in range(len(pcd_np_list)):
+         num = pcd_np_list[i].shape[0]

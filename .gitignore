@@ -1,0 +1,7 @@
+third_party/
+run/env.sh
+__pycache__/
+*.pyc
+*.pth
+*.so
+.DS_Store

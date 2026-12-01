@@ -1,0 +1,23 @@
+# AP per class and IoU threshold from the official V2X-Real inference tool (test split).
+# Precision/recall curves removed to keep the file small.
+pedestrian:
+  0.3:
+    ap: 0.28383431498333117
+  0.5:
+    ap: 0.12747828009824083
+  0.7:
+    ap: 0.004113328809529813
+truck:
+  0.3:
+    ap: 0.439619847678369
+  0.5:
+    ap: 0.3945694831315478
+  0.7:
+    ap: 0.25556435911649084
+vehicle:
+  0.3:
+    ap: 0.629677718719307
+  0.5:
+    ap: 0.5874547402330543
+  0.7:
+    ap: 0.29512077117090474

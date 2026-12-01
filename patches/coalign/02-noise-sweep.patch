@@ -1,0 +1,36 @@
+diff --git a/opencood/tools/inference_w_noise.py b/opencood/tools/inference_w_noise.py
+index 69d2566..8a2d409 100644
+--- a/opencood/tools/inference_w_noise.py
++++ b/opencood/tools/inference_w_noise.py
+@@ -68,10 +68,10 @@ def main():
+     model.eval()
+ 
+     # add noise to pose.
+-    pos_std_list = [0, 0.2, 0.4, 0.6]
+-    rot_std_list = [0, 0.2, 0.4, 0.6]
+-    pos_mean_list = [0, 0, 0, 0]
+-    rot_mean_list = [0, 0, 0, 0]
++    pos_std_list = [0, 0.2, 0.4, 0.6, 0.8, 1.0]
++    rot_std_list = [0, 0.2, 0.4, 0.6, 0.8, 1.0]
++    pos_mean_list = [0, 0, 0, 0, 0, 0]
++    rot_mean_list = [0, 0, 0, 0, 0, 0]
+ 
+     
+     if opt.also_laplace:
+@@ -93,6 +93,7 @@ def main():
+                           'rot_mean': rot_mean}
+ 
+             noise_setting['add_noise'] = True
++            noise_setting['infra_clean'] = True  # roadside unit is calibrated: no pose error
+             noise_setting['args'] = noise_args
+ 
+             suffix = ""
+@@ -178,7 +179,7 @@ def main():
+                                             0.7)
+ 
+ 
+-                    if (i % opt.save_vis_interval == 0) and (pred_box_tensor is not None) and (use_laplace is False):
++                    if False:  # visualisation disabled
+                         vis_save_path_root = os.path.join(opt.model_dir, f'vis_{noise_level}')
+                         if not os.path.exists(vis_save_path_root):
+                             os.makedirs(vis_save_path_root)
